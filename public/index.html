@@ -129,9 +129,17 @@
   .hero__meta strong{color:var(--gold-bright); font-weight:500;}
   .hero__dot{width:6px; height:6px; border-radius:50%; background:var(--gold-bright); display:inline-block; margin-right:8px; box-shadow:0 0 8px var(--gold-bright);}
 
-  .seal-wrap{display:flex; justify-content:center;}
+  /* align-items:center es obligatorio: el valor por defecto (stretch) estira
+     la <img> a lo alto del contenedor y la vuelve una elipse */
+  .seal-wrap{display:flex; justify-content:center; align-items:center;}
   .seal{
     width:min(360px, 78vw);
+    /* height:auto es obligatorio: el atributo height="720" del <img> actúa como
+       presentational hint y, sin esto, fija la altura en 720px y deforma el
+       sello en elipse. El align-items del contenedor evita que el flex lo
+       vuelva a estirar una vez la altura es auto. */
+    height:auto;
+    aspect-ratio:1/1;
     border-radius:50%;
     box-shadow:0 0 0 1px var(--line), 0 40px 80px -30px rgba(0,0,0,0.7);
     animation:breathe 7s ease-in-out infinite;
