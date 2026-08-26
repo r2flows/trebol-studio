@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trébol Studio | Barbería en Rancagua</title>
+<meta name="description" content="Corte, barba, cejas y color en Trébol Studio, Rancagua. Reserva por WhatsApp y elige exactamente lo que necesitas, con precios y tiempos claros.">
+<link rel="canonical" href="https://trebol-studio-production.up.railway.app/">
+<meta name="theme-color" content="#0D0C0A">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/logo-seal.jpg" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Trébol Studio">
+<meta property="og:title" content="Trébol Studio | Barbería en Rancagua">
+<meta property="og:description" content="Corte, barba, cejas y color en Trébol Studio, Rancagua. Reserva por WhatsApp y elige exactamente lo que necesitas, con precios y tiempos claros.">
+<meta property="og:url" content="https://trebol-studio-production.up.railway.app/">
+<meta property="og:image" content="https://trebol-studio-production.up.railway.app/assets/logo-seal.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="922">
+<meta property="og:image:alt" content="Trébol Studio — sello de barbería con tijeras y trébol">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trébol Studio | Barbería en Rancagua">
+<meta name="twitter:description" content="Corte, barba, cejas y color en Rancagua. Precios y tiempos claros, reserva por WhatsApp.">
+<meta name="twitter:image" content="https://trebol-studio-production.up.railway.app/assets/logo-seal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0C0A;
+    --bg-panel:#151310;
+    --bg-panel-2:#1C1915;
+    --gold-deep:#8A733F;
+    --gold-mid:#B49A5F;
+    --gold-bright:#D8C28C;
+    --copper:#BFA76F;
+    --copper-light:#D8C28C;
+    --cream:#EFE8D8;
+    --cream-dim:#B9AF98;
+    --gray-muted:#847E6C;
+    --line: rgba(239,232,216,0.09);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(180,154,95,0.12), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(216,194,140,0.08), transparent 45%),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--line) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--line) 28px),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--copper-light);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--copper); display:inline-block;}
+  h1,h2,h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.98;
+    color:var(--cream);
+  }
+  :focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,20,15,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav__row{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .nav__brand{display:flex; align-items:center; gap:10px; font-family:'Big Shoulders Display'; font-weight:800; font-size:20px; letter-spacing:0.03em; text-transform:uppercase;}
+  .nav__links{display:flex; gap:30px; font-size:14px; color:var(--cream-dim);}
+  .nav__links a:hover{color:var(--cream);}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.04em;
+    padding:12px 24px;
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px;
+    background: linear-gradient(160deg, #7a7d74 0%, #55584f 55%, #35372f 100%);
+    color:var(--cream);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    white-space:nowrap;
+  }
+  .btn__label{
+    background-image: linear-gradient(180deg, #ffffff 0%, #eceae4 45%, #c7c4b9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn:hover{background:linear-gradient(160deg, #8b8e83 0%, #62655b 55%, #3d3f36 100%); color:var(--cream); transform:translateY(-1px); box-shadow:0 14px 28px -16px rgba(0,0,0,0.6);}
+  .btn--ghost{background:transparent; border-color:var(--line); color:var(--cream-dim);}
+  .btn--ghost:hover{border-color:var(--cream-dim); background:transparent; color:var(--cream);}
+  .nav__cta{display:none;}
+  @media(min-width:640px){.nav__cta{display:inline-flex;}}
+  .nav__links{display:none;}
+  @media(min-width:860px){.nav__links{display:flex;}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:70px 0 90px; border-bottom:1px solid var(--line);}
+  .hero__grid{display:grid; grid-template-columns:1fr; gap:52px; align-items:center;}
+  @media(min-width:900px){.hero__grid{grid-template-columns:1.15fr 0.85fr;}}
+  .hero__title{font-size:clamp(44px, 8vw, 84px); margin:18px 0 22px;}
+  .hero__title span{color:var(--gold-bright);}
+  .hero__sub{color:var(--cream-dim); font-size:17px; max-width:44ch; margin-bottom:32px;}
+  .hero__ctas{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:34px;}
+  .hero__meta{display:flex; flex-wrap:wrap; gap:26px; font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--gray-muted);}
+  .hero__meta strong{color:var(--gold-bright); font-weight:500;}
+  .hero__dot{width:6px; height:6px; border-radius:50%; background:var(--gold-bright); display:inline-block; margin-right:8px; box-shadow:0 0 8px var(--gold-bright);}
+
+  .seal-wrap{display:flex; justify-content:center;}
+  .seal{
+    width:min(360px, 78vw);
+    border-radius:50%;
+    box-shadow:0 0 0 1px var(--line), 0 40px 80px -30px rgba(0,0,0,0.7);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.015); } }
+  @media (prefers-reduced-motion: reduce){ .seal{animation:none;} }
+
+  /* ---------- PROBLEMS ---------- */
+  .section{padding:84px 0; border-bottom:1px solid var(--line);}
+  .section__head{max-width:640px; margin-bottom:52px;}
+  .section__title{font-size:clamp(30px,4.2vw,46px); margin-top:14px;}
+  .cards3{display:grid; grid-template-columns:1fr; gap:18px;}
+  @media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr);}}
+  /* ---------- SOFT MOTION FOR ROUNDED PANELS ---------- */
+  .card, .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.5s cubic-bezier(0.22,1,0.36,1),
+                border-color 0.5s ease,
+                background 0.5s ease;
+    will-change: transform;
+  }
+  .card:hover, .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .product-card:hover{
+    transform: translateY(-5px);
+    border-color: var(--copper);
+    box-shadow: 0 24px 48px -28px rgba(0,0,0,0.75);
+  }
+  .combo:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -28px rgba(0,0,0,0.75);
+  }
+  .faq-item[open]{border-color:var(--copper);}
+
+  /* scroll reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .card, .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{transition:none;}
+    .card:hover, .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .combo:hover, .product-card:hover{transform:none; box-shadow:none;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+
+  .card{background:var(--bg-panel); padding:34px 30px; border:1px solid var(--line); border-radius:var(--radius);}
+  .card__num{font-family:'IBM Plex Mono'; font-size:12px; color:var(--copper-light); letter-spacing:0.1em;}
+  .card h3{font-size:23px; margin:14px 0 12px; text-transform:none; letter-spacing:0; font-weight:700;}
+  .card p{color:var(--cream-dim); font-size:15px;}
+
+  /* ---------- GALERIA ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    grid-auto-rows:150px;
+    gap:14px;
+  }
+  @media(min-width:640px){
+    .gallery-grid{grid-template-columns:repeat(4,1fr); grid-auto-rows:170px;}
+  }
+  @media(min-width:980px){
+    .gallery-grid{grid-auto-rows:200px;}
+  }
+  .gallery-item{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    grid-column:span 1;
+    grid-row:span 1;
+  }
+  .gallery-item--tall{grid-row:span 2;}
+  .gallery-item img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item__tag{
+    position:absolute; left:12px; bottom:12px;
+    font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--cream);
+    background:rgba(13,12,10,0.55);
+    backdrop-filter:blur(6px);
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(239,232,216,0.14);
+    pointer-events:none;
+  }
+
+  /* ---------- VIDEO / TE ESPERAMOS ---------- */
+  .video-section{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media(min-width:900px){
+    .video-section{grid-template-columns:1fr 0.8fr; gap:60px;}
+  }
+  .video-section__title{font-size:clamp(38px,6vw,64px); margin:14px 0 20px;}
+  .video-section__title span{color:var(--gold-bright);}
+  .video-section__text{color:var(--cream-dim); font-size:17px; max-width:44ch; margin-bottom:30px;}
+  .video-frame{
+    justify-self:center;
+    width:min(320px, 78vw);
+    border-radius:28px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.7);
+    background:#0a0906;
+  }
+  .video-frame video{width:100%; display:block; aspect-ratio:9/16; object-fit:cover;}
+
+  /* ---------- PRODUCTOS ---------- */
+  .products-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media(min-width:640px){.products-grid{grid-template-columns:repeat(3,1fr); gap:20px;}}
+  @media(min-width:980px){.products-grid{grid-template-columns:repeat(4,1fr);}}
+  .product-card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .product-card__frame{
+    position:relative;
+    aspect-ratio:1/1;
+    overflow:hidden;
+    background:#0a0906;
+  }
+  .product-card__frame img{
+    width:100%; height:100%; object-fit:cover;
+    display:block;
+    filter:saturate(1.02);
+  }
+  .product-card__body{padding:16px 16px 20px;}
+  .product-card__eyebrow{
+    font-family:'IBM Plex Mono'; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gray-muted); margin-bottom:6px; display:block;
+  }
+  .product-card h3{
+    font-size:17px; text-transform:none; letter-spacing:0; font-weight:700;
+    line-height:1.12; color:var(--cream); margin:0;
+  }
+  .product-card h3 span{display:block; font-family:'Work Sans'; font-weight:500; font-size:12.5px; color:var(--copper-light); text-transform:uppercase; letter-spacing:0.04em; margin-top:4px;}
+  .product-card--soon{
+    align-items:center; justify-content:center; text-align:center;
+    border-style:dashed; border-color:var(--line); background:transparent;
+    min-height:100%;
+  }
+  .product-card--soon .product-card__frame{
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(135deg, rgba(191,167,111,0.06) 0 2px, transparent 2px 14px),
+      var(--bg-panel-2);
+  }
+  .product-card--soon .product-card__frame svg{width:34%; height:34%; opacity:0.5;}
+  .product-card--soon .product-card__body{text-align:center;}
+  .product-card--soon .product-card__eyebrow{color:var(--copper-light);}
+
+  /* ---------- VALUE ---------- */
+  .value{background:var(--bg-panel);}
+  .value__grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media(min-width:760px){.value__grid{grid-template-columns:repeat(3,1fr);}}
+  .value__item{border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px; background:var(--bg);}
+  .value__item h3{font-size:20px; text-transform:none; letter-spacing:0; font-weight:700; margin-bottom:10px;}
+  .value__item p{color:var(--cream-dim); font-size:15px;}
+
+  /* ---------- PRICING ---------- */
+  .price-groups{display:grid; grid-template-columns:1fr; gap:44px;}
+  @media(min-width:820px){.price-groups{grid-template-columns:1fr 1fr;}}
+  .price-group__label{font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-muted); margin-bottom:14px; display:block;}
+  .price-list{border:1px solid var(--line); border-radius:var(--radius); padding:4px 24px; overflow:hidden;}
+  .price-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid var(--line);
+    gap:12px;
+  }
+  .price-row:last-child{border-bottom:none;}
+  .price-row__name{font-size:16.5px; font-weight:600;}
+  .price-row__time{font-family:'IBM Plex Mono'; font-size:12px; color:var(--gray-muted); display:block; margin-top:3px;}
+  .price-row__val{font-family:'IBM Plex Mono'; font-size:17px; color:var(--copper-light); white-space:nowrap;}
+  .combo{
+    margin-top:54px;
+    border:1px solid var(--copper);
+    border-radius:var(--radius);
+    padding:30px 30px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+    background:linear-gradient(120deg, rgba(191,167,111,0.08), transparent 60%);
+  }
+  .combo__text .eyebrow{margin-bottom:10px;}
+  .combo__text h3{font-size:26px; text-transform:none; letter-spacing:0;}
+  .combo__price{font-family:'IBM Plex Mono'; font-size:15px; color:var(--cream-dim);}
+  .combo__price b{color:var(--gold-bright); font-size:26px; display:block; font-weight:500;}
+
+  /* ---------- HOURS + LOCATION ---------- */
+  .split2{display:grid; grid-template-columns:1fr; gap:18px;}
+  @media(min-width:760px){.split2{grid-template-columns:1fr 1fr;}}
+  .split2__panel{background:var(--bg-panel); padding:38px 34px; border:1px solid var(--line); border-radius:var(--radius);}
+  .split2__panel h3{font-size:22px; text-transform:none; letter-spacing:0; margin-bottom:20px; font-weight:700;}
+  .hours-row{display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:14px; padding:10px 0; border-bottom:1px solid var(--line); color:var(--cream-dim);}
+  .hours-row span:last-child{color:var(--cream);}
+  .loc p{color:var(--cream-dim); font-size:15px; margin-bottom:22px;}
+  .loc address{font-style:normal; font-size:16px; margin-bottom:24px; color:var(--cream);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border:1px solid var(--line); border-radius:var(--radius); padding:0 24px; margin-bottom:14px; background:var(--bg-panel);}
+  .faq-item summary{
+    cursor:pointer; list-style:none; padding:22px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:17px; font-weight:600;
+    gap:16px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+"; font-family:'IBM Plex Mono'; color:var(--copper-light); font-size:20px;}
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{padding-bottom:22px; color:var(--cream-dim); max-width:60ch; font-size:15px;}
+
+  /* ---------- FOOTER CTA ---------- */
+  .footer-cta{padding:100px 0; text-align:center; border-bottom:1px solid var(--line);}
+  .footer-cta h2{font-size:clamp(32px,5.5vw,58px); max-width:16ch; margin:20px auto 30px;}
+  .footer-cta__ctas{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+  .site-footer{padding:36px 0; text-align:center; font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--gray-muted);}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Trébol Studio",
+  "description": "Barbería en Rancagua: corte, barba, cejas y color, con precios y tiempos claros.",
+  "url": "https://trebol-studio-production.up.railway.app/",
+  "image": "https://trebol-studio-production.up.railway.app/assets/logo-seal.jpg",
+  "logo": "https://trebol-studio-production.up.railway.app/assets/logo-mark.jpg",
+  "telephone": "+56937520981",
+  "priceRange": "$$",
+  "currenciesAccepted": "CLP",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Samuel Román Rojas 785, local 2",
+    "addressLocality": "Rancagua",
+    "addressRegion": "Región de O'Higgins",
+    "addressCountry": "CL"
+  },
+  "hasMap": "https://maps.google.com/?q=Samuel+Rom%C3%A1n+Rojas+785,+Rancagua",
+  "sameAs": [
+    "https://wa.me/56937520981"
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "10:00",
+      "closes": "19:00"
+    }
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://wa.me/56937520981",
+    "name": "Reservar por WhatsApp"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__row">
+    <a href="#home" class="nav__brand"><img src="/assets/logo-mark.jpg" width="64" height="64" decoding="async" alt="Trébol Studio" style="width:32px;height:32px;border-radius:50%;object-fit:cover;"> Trébol Studio</a>
+    <nav class="nav__links">
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#productos">Productos</a>
+      <a href="#horario">Horario</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn nav__cta" href="https://wa.me/56937520981?text=Hola%2C%20quiero%20reservar%20en%20Tr%C3%A9bol%20Studio" target="_blank" rel="noopener"><span class="btn__label">Reservar</span></a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Barbería · El Trébol, Rancagua</p>
+      <h1 class="hero__title">Precisión de barrio,<br>con <span>sello propio.</span></h1>
+      <p class="hero__sub">Corte, barba, cejas y color en Rancagua. Eliges exactamente lo que necesitas, sabes cuánto dura y cuánto cuesta antes de sentarte en la silla.</p>
+      <div class="hero__ctas">
+        <a class="btn" href="https://wa.me/56937520981?text=Hola%2C%20quiero%20reservar%20en%20Tr%C3%A9bol%20Studio" target="_blank" rel="noopener"><span class="btn__label">Reservar por WhatsApp</span></a>
+        <a class="btn btn--ghost" href="#servicios">Ver precios</a>
+      </div>
+      <div class="hero__meta">
+        <span><span class="hero__dot"></span><strong>Lun–Sáb</strong> 10:00–20:30</span>
+        <span><strong>Domingo</strong> 10:00–19:00</span>
+        <span><strong>Local 2</strong> · Samuel Román Rojas 785</span>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <img class="seal" src="/assets/logo-seal.jpg" width="720" height="922" decoding="async" fetchpriority="high" alt="Trébol Studio — sello de barbería con tijeras y trébol">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="problemas">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Lo que suele fallar</p>
+      <h2 class="section__title">Tres cosas que arruinan una buena cita de barbería.</h2>
+    </div>
+    <div class="cards3">
+      <div class="card reveal">
+        <span class="card__num">01</span>
+        <h3>No sabes cuánto vas a pagar</h3>
+        <p>Llegas, te sientas y el precio se define después. Preferimos que lo sepas antes de agendar, no al final.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__num">02</span>
+        <h3>La cita se alarga sin avisar</h3>
+        <p>Pedías un corte y terminas una hora y media después sin haberlo planeado. Nosotros te decimos el tiempo real de cada servicio.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__num">03</span>
+        <h3>Cada visita es una lotería</h3>
+        <p>Un día te va bien, otro no. Buscas un estándar parejo, cita tras cita, sin tener que explicar todo de nuevo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section value" id="propuesta">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 class="section__title">Todo lo que decides, antes de sentarte.</h2>
+    </div>
+    <div class="value__grid">
+      <div class="value__item reveal">
+        <h3>Precio y tiempo por servicio</h3>
+        <p>Cada corte, barba o color tiene un valor y una duración estimada publicados. Sin sorpresas a mitad de sesión.</p>
+      </div>
+      <div class="value__item reveal">
+        <h3>Servicios a la medida</h3>
+        <p>Puedes pedir solo cejas o el combo completo. No empaquetamos nada que no necesites.</p>
+      </div>
+      <div class="value__item reveal">
+        <h3>Reserva directa, sin vueltas</h3>
+        <p>Un mensaje de WhatsApp y quedas agendado. Confirmamos horario y listo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Servicios y valores</p>
+      <h2 class="section__title">Precio y duración de cada servicio.</h2>
+    </div>
+
+    <div class="price-groups">
+      <div>
+        <span class="price-group__label">Corte, barba y cejas</span>
+        <div class="price-list reveal">
+          <div class="price-row">
+            <div><span class="price-row__name">Corte de cabello</span><span class="price-row__time">1 hora aprox.</span></div>
+            <span class="price-row__val">$12.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Corte + barba</span><span class="price-row__time">1 h 20 min aprox.</span></div>
+            <span class="price-row__val">$17.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Corte + barba + cejas</span><span class="price-row__time">1 h 30 min aprox.</span></div>
+            <span class="price-row__val">$19.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Barba</span><span class="price-row__time">20 min aprox.</span></div>
+            <span class="price-row__val">$7.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Cejas</span><span class="price-row__time">10 min aprox.</span></div>
+            <span class="price-row__val">$2.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="price-group__label">Color y estilo</span>
+        <div class="price-list reveal">
+          <div class="price-row">
+            <div><span class="price-row__name">Corte + visos</span><span class="price-row__time">2 horas aprox.</span></div>
+            <span class="price-row__val">$45.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Colorimetría</span><span class="price-row__time">1 h 20 min aprox.</span></div>
+            <span class="price-row__val">$40.000</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price-row__name">Colorimetría + corte</span><span class="price-row__time">2 horas aprox.</span></div>
+            <span class="price-row__val">$50.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="combo reveal">
+      <div class="combo__text">
+        <p class="eyebrow">El más pedido</p>
+        <h3>Corte + barba + cejas</h3>
+      </div>
+      <div class="combo__price">Desde<b>$19.000</b></div>
+      <a class="btn" href="https://wa.me/56937520981?text=Hola%2C%20quiero%20reservar%20el%20combo%20corte%2C%20barba%20y%20cejas" target="_blank" rel="noopener"><span class="btn__label">Reservar este combo</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galeria">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Nuestro trabajo</p>
+      <h2 class="section__title">Cada corte, antes y después.</h2>
+      <p style="color:var(--cream-dim); font-size:15px; margin-top:14px; max-width:56ch;">Así trabajamos en el sillón: precisión en cada detalle, del proceso al resultado final.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-item--tall reveal">
+        <img src="/assets/gallery-1.jpg" width="675" height="900" decoding="async" alt="Trébol Studio - Trébol Studio" loading="lazy">
+        <span class="gallery-item__tag">Trébol Studio</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="/assets/gallery-2.jpg" width="675" height="900" decoding="async" alt="En proceso - Trébol Studio" loading="lazy">
+        <span class="gallery-item__tag">En proceso</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="/assets/gallery-3.jpg" width="675" height="900" decoding="async" alt="En proceso - Trébol Studio" loading="lazy">
+        <span class="gallery-item__tag">En proceso</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="/assets/gallery-4.jpg" width="675" height="900" decoding="async" alt="Resultado - Trébol Studio" loading="lazy">
+        <span class="gallery-item__tag">Resultado</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="/assets/gallery-5.jpg" width="675" height="900" decoding="async" alt="Resultado - Trébol Studio" loading="lazy">
+        <span class="gallery-item__tag">Resultado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="productos">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Línea de venta</p>
+      <h2 class="section__title">Productos que usamos y vendemos.</h2>
+      <p style="color:var(--cream-dim); font-size:15px; margin-top:14px; max-width:56ch;">Las mismas ceras y polvos que aplicamos en el sillón, disponibles para que mantengas tu estilo en casa.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-1.jpg" width="421" height="700" decoding="async" alt="Rough & Tough Hair Powder N°10 Mattifying · Volume Powder - Roqvel" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Roqvel</span>
+          <h3>Rough & Tough Hair Powder N°10<span>Mattifying · Volume Powder</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-2.jpg" width="525" height="700" decoding="async" alt="Rough & Tough Hair Powder N°15 Mattifying · Volume Powder - Roqvel" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Roqvel</span>
+          <h3>Rough & Tough Hair Powder N°15<span>Mattifying · Volume Powder</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-3.jpg" width="525" height="700" decoding="async" alt="Aqua Wax Black - Rio Pro" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Rio Pro</span>
+          <h3>Aqua Wax<span>Black</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-4.jpg" width="700" height="681" decoding="async" alt="Aqua Wax Silver - Rio Pro" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Rio Pro</span>
+          <h3>Aqua Wax<span>Silver</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-5.jpg" width="525" height="700" decoding="async" alt="Spider Wax Fijación extrema - Rio Pro" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Rio Pro</span>
+          <h3>Spider Wax<span>Fijación extrema</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-6.jpg" width="525" height="700" decoding="async" alt="Matte Pomade Green · Hair Styling - Rio Pro" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Rio Pro</span>
+          <h3>Matte Pomade<span>Green · Hair Styling</span></h3>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-card__frame">
+          <img src="/assets/product-7.jpg" width="525" height="700" decoding="async" alt="Matte Wax Brown - Rio Pro" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Rio Pro</span>
+          <h3>Matte Wax<span>Brown</span></h3>
+        </div>
+      </div>
+      <div class="product-card product-card--soon reveal">
+        <div class="product-card__frame">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4v16M4 12h16" stroke="#BFA76F" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__eyebrow">Próximamente</span>
+          <h3>Nuevo producto<span>En camino</span></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="horario" style="border-bottom:none; padding-bottom:0;">
+  <div class="wrap">
+    <div class="split2">
+      <div class="split2__panel reveal">
+        <h3>Horario de atención</h3>
+        <div class="hours-row"><span>Lunes a sábado</span><span>10:00 – 20:30</span></div>
+        <div class="hours-row"><span>Domingos y feriados</span><span>10:00 – 19:00</span></div>
+      </div>
+      <div class="split2__panel loc reveal" id="ubicacion">
+        <h3>Dónde estamos</h3>
+        <p>Sector El Trébol, Rancagua. Local 2, fácil de encontrar y con acceso directo desde la calle.</p>
+        <address>Samuel Román Rojas 785, local 2 — Rancagua</address>
+        <a class="btn btn--ghost" href="https://maps.google.com/?q=Samuel+Rom%C3%A1n+Rojas+785,+Rancagua" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Antes de reservar</p>
+      <h2 class="section__title">Preguntas frecuentes.</h2>
+    </div>
+    <div>
+      <details class="faq-item reveal" open>
+        <summary>¿Necesito reservar con anticipación?</summary>
+        <p>Te recomendamos reservar por WhatsApp para asegurar tu horario, sobre todo los fines de semana. Si llegas sin cita, revisamos disponibilidad al momento.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Puedo pedir solo un servicio, como cejas o barba?</summary>
+        <p>Sí. Cada servicio se reserva por separado con su propio precio y tiempo, no estás obligado a tomar el combo.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Cuánto dura una colorimetría?</summary>
+        <p>Alrededor de 1 hora 20 minutos si es solo color, y cerca de 2 horas si la combinas con corte. Te avisamos el tiempo estimado al reservar.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Atienden feriados?</summary>
+        <p>Sí, con el mismo horario que los domingos: 10:00 a 19:00.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="conocenos" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="video-section">
+      <div class="reveal">
+        <p class="eyebrow">Conócenos</p>
+        <h2 class="video-section__title">Te <span>esperamos.</span></h2>
+        <p class="video-section__text">Un espacio pensado para que la espera también sea parte de la experiencia. Ven a conocer Trébol Studio.</p>
+        <a class="btn" href="https://wa.me/56937520981?text=Hola%2C%20quiero%20reservar%20en%20Tr%C3%A9bol%20Studio" target="_blank" rel="noopener"><span class="btn__label">Reservar por WhatsApp</span></a>
+      </div>
+      <div class="video-frame reveal">
+        <video src="/assets/estudio.mp4" poster="/assets/gallery-1.jpg" preload="metadata" autoplay muted loop playsinline controls></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;">Reserva hoy</p>
+    <h2>Agenda tu cita en Trébol Studio.</h2>
+    <div class="footer-cta__ctas">
+      <a class="btn" href="https://wa.me/56937520981?text=Hola%2C%20quiero%20reservar%20en%20Tr%C3%A9bol%20Studio" target="_blank" rel="noopener"><span class="btn__label">Reservar por WhatsApp</span></a>
+      <a class="btn btn--ghost" href="https://maps.google.com/?q=Samuel+Rom%C3%A1n+Rojas+785,+Rancagua" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  Trébol Studio · Desde 2025 — Samuel Román Rojas 785, local 2, Rancagua — +56 9 3752 0981
+</footer>
+
+<script>
+  (function(){
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if(prefersReduced || !('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function(el, i){
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      observer.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
