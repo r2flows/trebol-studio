@@ -5,7 +5,8 @@
   "description": "Landing de Trébol Studio — barbería en Rancagua",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "stamp": "python3 scripts/stamp-assets.py"
   },
   "engines": {
     "node": ">=18"
