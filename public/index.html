@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://trebol-studio-production.up.railway.app/">
 <meta property="og:image" content="https://trebol-studio-production.up.railway.app/assets/logo-seal.jpg">
 <meta property="og:image:width" content="720">
-<meta property="og:image:height" content="922">
+<meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Trébol Studio — sello de barbería con tijeras y trébol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trébol Studio | Barbería en Rancagua">
@@ -143,17 +143,15 @@
   .section{padding:84px 0; border-bottom:1px solid var(--line);}
   .section__head{max-width:640px; margin-bottom:52px;}
   .section__title{font-size:clamp(30px,4.2vw,46px); margin-top:14px;}
-  .cards3{display:grid; grid-template-columns:1fr; gap:18px;}
-  @media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr);}}
   /* ---------- SOFT MOTION FOR ROUNDED PANELS ---------- */
-  .card, .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{
+  .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{
     transition: transform 0.5s cubic-bezier(0.22,1,0.36,1),
                 box-shadow 0.5s cubic-bezier(0.22,1,0.36,1),
                 border-color 0.5s ease,
                 background 0.5s ease;
     will-change: transform;
   }
-  .card:hover, .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .product-card:hover{
+  .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .product-card:hover{
     transform: translateY(-5px);
     border-color: var(--copper);
     box-shadow: 0 24px 48px -28px rgba(0,0,0,0.75);
@@ -172,16 +170,12 @@
   }
   .reveal.is-visible{opacity:1; transform:translateY(0);}
   @media (prefers-reduced-motion: reduce){
-    .card, .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{transition:none;}
-    .card:hover, .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .combo:hover, .product-card:hover{transform:none; box-shadow:none;}
+    .value__item, .price-list, .combo, .split2__panel, .faq-item, .product-card{transition:none;}
+    .value__item:hover, .price-list:hover, .split2__panel:hover, .faq-item:hover, .combo:hover, .product-card:hover{transform:none; box-shadow:none;}
     .reveal{opacity:1; transform:none; transition:none;}
   }
 
 
-  .card{background:var(--bg-panel); padding:34px 30px; border:1px solid var(--line); border-radius:var(--radius);}
-  .card__num{font-family:'IBM Plex Mono'; font-size:12px; color:var(--copper-light); letter-spacing:0.1em;}
-  .card h3{font-size:23px; margin:14px 0 12px; text-transform:none; letter-spacing:0; font-weight:700;}
-  .card p{color:var(--cream-dim); font-size:15px;}
 
   /* ---------- GALERIA ---------- */
   .gallery-grid{
@@ -444,33 +438,7 @@
       </div>
     </div>
     <div class="seal-wrap">
-      <img class="seal" src="/assets/logo-seal.jpg" width="720" height="922" decoding="async" fetchpriority="high" alt="Trébol Studio — sello de barbería con tijeras y trébol">
-    </div>
-  </div>
-</section>
-
-<section class="section" id="problemas">
-  <div class="wrap">
-    <div class="section__head">
-      <p class="eyebrow">Lo que suele fallar</p>
-      <h2 class="section__title">Tres cosas que arruinan una buena cita de barbería.</h2>
-    </div>
-    <div class="cards3">
-      <div class="card reveal">
-        <span class="card__num">01</span>
-        <h3>No sabes cuánto vas a pagar</h3>
-        <p>Llegas, te sientas y el precio se define después. Preferimos que lo sepas antes de agendar, no al final.</p>
-      </div>
-      <div class="card reveal">
-        <span class="card__num">02</span>
-        <h3>La cita se alarga sin avisar</h3>
-        <p>Pedías un corte y terminas una hora y media después sin haberlo planeado. Nosotros te decimos el tiempo real de cada servicio.</p>
-      </div>
-      <div class="card reveal">
-        <span class="card__num">03</span>
-        <h3>Cada visita es una lotería</h3>
-        <p>Un día te va bien, otro no. Buscas un estándar parejo, cita tras cita, sin tener que explicar todo de nuevo.</p>
-      </div>
+      <img class="seal" src="/assets/logo-seal.jpg" width="720" height="720" decoding="async" fetchpriority="high" alt="Trébol Studio — sello de barbería con tijeras y trébol">
     </div>
   </div>
 </section>
